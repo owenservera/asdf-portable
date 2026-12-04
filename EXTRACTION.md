@@ -23,3 +23,7 @@ Node v24.22.1: 38/38 unit tests passed, including cross-sandbox denial, stale/re
 ## Next extraction
 Audit rooms and exec imports at pinned revision; extract allowlisted source/tests, substitute install-local configuration, qualify mock room and terminal flow; then endpoints and native adapters. Keep donor read-only and pin each import with revision and evidence.
 
+
+## Public preview checkpoint
+Rooms/lib, registry, bus and test-bus-v2 plus all eight exec source/test files were imported from the same pinned revision. Five bus scenarios passed; five execution tests passed on Windows (scoped I/O, persistent PowerShell lanes, DAG, budgets). The offline demo integrates two synthetic agent identities, artifact receipts, membership and replay through a simulated canonical owner inbox. Identity is self-declared; not production authentication.
+

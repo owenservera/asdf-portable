@@ -16,3 +16,6 @@ journal/
 credentials*
 *.log
 
+test-data/
+*.tar
+

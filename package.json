@@ -7,6 +7,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test policy.test.mjs access-policy-v2.test.mjs journal.test.mjs"
+    "test:core": "node --test policy.test.mjs access-policy-v2.test.mjs journal.test.mjs && node rooms/test-bus-v2.mjs",
+    "test:exec": "node --test exec/test-exec.mjs",
+    "test": "npm run test:core && npm run test:exec",
+    "demo": "node demo.mjs"
   }
 }

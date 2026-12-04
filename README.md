@@ -1,16 +1,86 @@
 # ASDF Portable
 
-An independent, local-first AI operations workbench for coordinating multiple AI agents, tools and workflows across arbitrary user projects.
+**One workbench. Many AI agents. Your machine, your projects, your control.**
 
-**Status: extraction seed, not yet a distributable runtime.** The first portable slice contains reviewed policy and journal modules with upstream tests. The full machinery will be extracted incrementally.
+[![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange)]()
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933)]()
+[![Tests: 48 checks](https://img.shields.io/badge/qualification-48%20checks-brightgreen)]()
 
-## Try the seed
-Install Node.js 24 and Git. From this directory run `npm test`. No provider account, network, service startup or sibling repository is required for these unit tests.
+ASDF Portable is a standalone, local-first foundation for multi-agent AI operations. It brings together communication, coordination, parallel execution, durable evidence and scoped access, independent of any particular research project or AI vendor.
 
-## Architecture
-See [PORTABILITY.md](PORTABILITY.md), [EXTRACTION.md](EXTRACTION.md) and [GOAL.md](GOAL.md).
+The goal is a single control plane from which people can operate a fleet of AI sessions, share context, coordinate work, observe progress, recover interrupted work and inspect the evidence behind effects.
 
-The original ASDF-V2 installation and running lab are not dependencies and will remain untouched. All runtime state belongs to each independent installation. Provider accounts are enrolled by their owners through supported authorization flows. No credentials, existing conversations, lab data or account configuration are distributed.
+> **Early developer preview.** The library modules below are usable and tested today. The unified console, remote enrollment and live provider integrations are planned, not available yet. This is not a turnkey AI agent application or a hardened security sandbox.
 
-No external distribution or licensing decision has been made. Review provenance, dependency licenses and security before sharing beyond approved testers.
+## What you can do today
+
+| Capability | Availability |
+|---|---|
+| Persistent room registry and event bus | Tested |
+| Ordered event ingestion, replay, cursor checkpoints and deduplication | Tested |
+| Generation fencing and per-room lock isolation | Tested |
+| Policy evaluation, scoped grants, expiry and revocation | Tested |
+| Append-only journal with integrity checks and credential-shaped field redaction | Tested |
+| Scoped batch reads and compare-and-swap writes | Tested |
+| Persistent PowerShell execution lanes, bounded concurrency and receipts | Tested on Windows |
+| DAG execution recipes, dry runs and budget accounting | Tested on Windows |
+| Genuine OS sandboxing and authenticated remote operation | Planned |
+| Live AI provider launch/attach, streaming and steering | Planned |
+| Unified GPUI console, work intake, approvals and recovery | Planned |
+
+## Quick start
+
+Prerequisites: Git and Node.js 24+. The full execution tests additionally need PowerShell 7 and were qualified on Windows.
+
+```sh
+git clone https://github.com/owenservera/asdf-portable.git
+cd asdf-portable
+npm run test:core
+npm run demo
+npm test
+```
+
+No dependencies to install, API keys, AI accounts, network calls or running services are required for the core tests and offline demo. The full suite launches bounded synthetic local jobs, never a live AI model.
+
+## How it fits together
+
+```mermaid
+flowchart TD
+    U[Owner console and CLI] --> C[Task controller]
+    C --> B[Room bus and journal]
+    C --> H[Local Host]
+    H --> P[Policy admission]
+    P --> E[Execution recipes]
+    P --> A[Provider adapters]
+    E --> B
+    A --> B
+    B --> U
+```
+
+This is the target architecture. The event, policy and execution libraries are the initial implementation; the full controller, Host enforcement and console are upcoming.
+
+## Use cases
+
+- Coordinate software engineering agents across independent workstreams.
+- Build a reproducible research or translation pipeline.
+- Run parallel local tool jobs, then inspect their receipts.
+- Create persistent multi-agent projects with replayable communication.
+- Compare and eventually orchestrate different AI providers under explicit budgets.
+
+## Security and operational boundaries
+
+Local evaluation only at this stage. Room identities are self-declared, and policy evaluation is not OS-level security enforcement. Do not expose the library as an internet-facing service, run untrusted commands or treat redaction as a guarantee that all sensitive data is removed. No provider credentials, private account profiles or project datasets are shipped. See [PORTABILITY.md](PORTABILITY.md) for planned authorization and isolation properties.
+
+## Roadmap
+
+1. **Portable core**: independent rooms, journal, execution, mock workflows and tests.
+2. **Full control plane**: generic work intake, provider adapters, supervision, approvals, native console and safe remote pairing.
+3. **Distribution**: clean-machine installers, audited security, cross-platform verification and independent testers.
+
+See [EXTRACTION.md](EXTRACTION.md) for the component inventory and [GOAL.md](GOAL.md) for the development contract.
+
+## Feedback and contributions
+
+This repository is intended for external evaluation and feedback. Open an issue describing your use case, reproduction steps, operating system and expected result; never attach credentials or private logs. Licensing and contribution terms for wider redistribution are pending.
+
 
