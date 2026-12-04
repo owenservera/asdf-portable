@@ -20,3 +20,7 @@ Remaining acceptance before stable distribution: first-use GUI, real independent
 
 Full Windows regression: 38 policy/journal tests, 5 room scenarios, 5 execution tests, 5 connector tests; all 53 checks passed. Full npm test exit 0.
 
+
+## 0.2.0 development qualification
+Independent Linux checkout: 57 core, connector and product regression checks passed; nine clean-install gates passed. On Windows, nine new product tests and three staged donor snapshot tests passed; exact snapshot digests recorded in promotion/first-import.json. Context7 transport is mock-qualified; independent current documentation lookup confirmed the Codex source and schema witness. No live API key request or harness activation was performed. The local package command records its own final platform receipt.
+

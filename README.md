@@ -4,7 +4,7 @@
 
 [![Status: user-facing preview](https://img.shields.io/badge/status-early%20preview-orange)]()
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933)]()
-[![Tests: 53 checks](https://img.shields.io/badge/qualification-53%20checks-brightgreen)]()
+**Current development version: 0.2.0** · [Start here](docs/START-HERE.md) · [Product overview](docs/PRODUCT-BRIEF.md)
 
 ASDF Portable is a standalone, local-first foundation for multi-agent AI operations. It brings together communication, coordination, parallel execution, durable evidence and scoped access, independent of any particular research project or AI vendor.
 
@@ -25,28 +25,37 @@ The goal is a single control plane from which people can operate a fleet of AI s
 | Persistent PowerShell execution lanes, bounded concurrency and receipts | Tested on Windows |
 | DAG execution recipes, dry runs and budget accounting | Tested on Windows |
 | Genuine OS sandboxing and authenticated remote operation | Planned |
-| Installable CLI and clean project setup | Implemented |
+| Installable CLI, onboarding and clean project setup | Tested |
+| Advisory requirement routing | Tested |
+| Lab capability staging with source hashes | Tested |
+| Context7 documentation recipes | Mock-qualified; live key required |
 | Connector SDK v1 and two MCP stdio protocol revisions | Tested |
 | Live AI provider launch/attach, streaming and steering | Planned |
 | Unified GPUI console, work intake, approvals and recovery | Planned |
 
-## Install the versioned preview
+## Try it in five minutes — free, offline after checkout
 
-Install the .tgz asset from [Releases](https://github.com/owenservera/asdf-portable/releases) with npm install -g ./asdf-portable-0.1.0.tgz. Then run asdf-portable --help, asdf-portable doctor, asdf-portable init my-project and asdf-portable demo. For MCP integration run asdf-portable mcp config. See [Connector SDK](CONNECTORS.md), [Release pipeline](RELEASING.md) and [Changelog](CHANGELOG.md).
-
-## Quick start
-
-Prerequisites: Git and Node.js 24+. The full execution tests additionally need PowerShell 7 and were qualified on Windows.
+Prerequisites: Node.js 24+ and Git. No AI account is required for the demo. PowerShell 7 is needed for Windows execution tests.
 
 ```sh
 git clone https://github.com/owenservera/asdf-portable.git
 cd asdf-portable
-npm run test:core
-npm run demo
-npm test
+node cli.mjs start
+node cli.mjs doctor
+node cli.mjs init my-project
+node cli.mjs demo
+node cli.mjs capabilities
 ```
 
-No dependencies to install, API keys, AI accounts, network calls or running services are required for the core tests and offline demo. The full suite launches bounded synthetic local jobs, never a live AI model.
+The demo runs a small synthetic collaboration, records a scoped file write, verifies the artifact and rejects an out-of-project read. It does not make model calls.
+
+**Install as a command:** run `npm run package:local` to qualify and build a checksummed local archive, then install it with `npm install -g ./dist/asdf-portable-0.2.0.tgz`. The previous [0.1.0 public preview](https://github.com/owenservera/asdf-portable/releases/tag/v0.1.0) remains downloadable. No hosted release cycle is required.
+
+**Connect your own tool:** run `asdf-portable mcp config` and follow the [Connector SDK guide](CONNECTORS.md).
+
+**Maintain an integration:** run `asdf-portable resource plan codex` to see an offline documentation repair recipe. [External resource recipes](RESOURCE-RECIPES.md) describe explicit Context7 calls; [lab intake](LAB-INTAKE.md) explains how tested source gets promoted independently.
+
+[Detailed setup and FAQ](docs/START-HERE.md) · [Product overview and shareable description](docs/PRODUCT-BRIEF.md) · [Local qualification](RELEASING.md)
 
 ## How it fits together
 

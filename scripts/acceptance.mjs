@@ -54,6 +54,12 @@ try {
   assert.ok(replies[0].result.supportedVersions.includes('2026-07-28'));
   assert.match(replies[1].result.content[0].text,/sha256/);
   console.log('PASS installed MCP config and stdio round trip');
-  console.log('ALL 8 CLEAN-INSTALL ACCEPTANCE GATES PASSED');
+  assert.match(cli(['start']),/No AI account/);
+  assert.ok(JSON.parse(cli(['capabilities'])).some(c=>c.id==='requirements'&&c.status==='tested'));
+  assert.equal(JSON.parse(cli(['classify','Explain what is a coding harness'])).authority,'none');
+  const recipe=JSON.parse(cli(['resource','plan','codex']));
+  assert.equal(recipe.maxRequests,3);assert.equal(recipe.libraryId,'/openai/codex');
+  console.log('PASS installed onboarding, capability catalog, routing and offline resource plan');
+  console.log('ALL 9 CLEAN-INSTALL ACCEPTANCE GATES PASSED');
 } finally {fs.rmSync(temp,{recursive:true,force:true});}
 

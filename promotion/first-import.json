@@ -1,0 +1,10 @@
+{
+  "schema": "asdf.promotion/1",
+  "id": "requirement-classifier",
+  "source": { "kind": "snapshot", "revision": "R003-20261204-ingress-filter" },
+  "files": [
+    { "path": "toolkit/harness-ingress-filter.mjs", "sha256": "35e38f39b62d688a880fe905fabffb8a121ecbff4084a6401b40a4c95a87e11a" },
+    { "path": "toolkit/harness-ingress-filter.test.mjs", "sha256": "16dbbab418518dd15d1a93222d0265fa5293528c2509957e75828d17eb7c4188" }
+  ],
+  "evidence": [{ "result": "passed", "command": "node --test toolkit/harness-ingress-filter.test.mjs", "reference": "Independent preflight of exact donor snapshot bytes: 3/3 tests passed" }]
+}

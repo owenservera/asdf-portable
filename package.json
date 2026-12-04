@@ -1,6 +1,6 @@
 {
   "name": "asdf-portable",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,10 +9,13 @@
   "scripts": {
     "test:core": "node --test policy.test.mjs access-policy-v2.test.mjs journal.test.mjs && node rooms/test-bus-v2.mjs",
     "test:exec": "node --test exec/test-exec.mjs",
-    "test": "npm run test:core && npm run test:exec && npm run test:connector",
+    "test": "npm run test:core && npm run test:exec && npm run test:connector && npm run test:product",
     "demo": "node demo.mjs",
     "test:connector": "node --test connectors/acceptance.test.mjs",
-    "test:install": "node scripts/acceptance.mjs"
+    "test:install": "node scripts/acceptance.mjs",
+    "test:product": "node --test promotion/intake.test.mjs resources/context7.test.mjs intake/harness-ingress-filter.test.mjs",
+    "qualify:free": "npm run test:core && npm run test:connector && npm run test:product && npm run test:install",
+    "package:local": "node scripts/free-package.mjs"
   },
   "bin": {
     "asdf-portable": "./cli.mjs"
@@ -40,6 +43,14 @@
     "RELEASING.md",
     "CHANGELOG.md",
     "EXTRACTION.md",
-    "ACCEPTANCE.md"
+    "ACCEPTANCE.md",
+    "capabilities.mjs",
+    "promotion/*.mjs",
+    "promotion/*.json",
+    "resources/*.mjs",
+    "intake/*.mjs",
+    "LAB-INTAKE.md",
+    "RESOURCE-RECIPES.md",
+    "docs/*.md"
   ]
 }

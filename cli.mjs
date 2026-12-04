@@ -6,11 +6,25 @@ import { spawnSync } from 'node:child_process';
 import { exampleConnector, manifest } from './connectors/example.mjs';
 import { validateManifest } from './connectors/sdk.mjs';
 import { serveMcp } from './connectors/mcp.mjs';
+import { capabilities } from './capabilities.mjs';
+import { classifyRequirement } from './intake/harness-ingress-filter.mjs';
+import { validateSubmission, inspectSubmission, stageSubmission } from './promotion/intake.mjs';
+import { repairRecipe, harnessesList, createContext7Client } from './resources/context7.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(here,'package.json'),'utf8'));
-const [cmd,sub,arg] = process.argv.slice(2);
+const [cmd,sub,arg,extra,output] = process.argv.slice(2);
 const json = x => console.log(JSON.stringify(x,null,2));
 const help = () => console.log(`ASDF Portable ${pkg.version}
+  asdf-portable start               Show getting-started guide
+  asdf-portable capabilities        Explore current and planned capabilities
+  asdf-portable classify "<request>"  Preview requirement routing (no execution)
+  asdf-portable intake validate <manifest>
+  asdf-portable intake inspect <manifest> <donor>
+  asdf-portable intake stage <manifest> <donor> <new-directory>
+  asdf-portable resource list
+  asdf-portable resource plan <harness>
+  asdf-portable resource resolve <harness>
+  asdf-portable resource fetch <harness> <exact-library-id>
   asdf-portable init <folder>       Create independent project configuration
   asdf-portable doctor              Check runtime prerequisites
   asdf-portable demo                Run offline example
@@ -19,10 +33,27 @@ const help = () => console.log(`ASDF Portable ${pkg.version}
   asdf-portable mcp config           Print stdio client configuration
   asdf-portable mcp serve            Start local MCP reference server
   asdf-portable --version
-No model calls or network listeners are started by these commands.`);
+No model calls or network listeners. Only explicit resource resolve/fetch sends documentation queries.`);
 try {
   if (!cmd || ['help','--help','-h'].includes(cmd)) help();
   else if (['--version','-v'].includes(cmd)) console.log(pkg.version);
+  else if (cmd === 'start') {
+    console.log('ASDF Portable — Welcome\n1. Check: asdf-portable doctor\n2. Create a project: asdf-portable init my-project\n3. Try the offline workflow: asdf-portable demo\n4. Explore: asdf-portable capabilities\n5. Connect your MCP client: asdf-portable mcp config\nNo AI account is needed for steps 1–4.');
+  } else if(cmd==='capabilities') json(capabilities);
+  else if(cmd==='classify' && sub && !arg) json(classifyRequirement(sub));
+  else if(cmd==='intake' && ['validate','inspect','stage'].includes(sub) && arg) {
+    if(fs.statSync(arg).size>262144) throw Error('Manifest too large');
+    const m=validateSubmission(JSON.parse(fs.readFileSync(arg,'utf8')));
+    if(sub==='validate') json({valid:true,id:m.id,source:m.source,files:m.files.length});
+    else if(sub==='inspect' && extra) {
+      const r=inspectSubmission(m,extra);
+      json({id:m.id,source:m.source,files:r.files.map(({data,...f})=>f),state:'digest-verified-awaiting-acceptance',executed:false});
+    } else if(sub==='stage' && extra && output) json(stageSubmission(m,extra,output));
+    else throw Error('Donor and new staging directory required');
+  } else if(cmd==='resource' && sub==='list') json(harnessesList());
+  else if(cmd==='resource' && sub==='plan' && arg) json(repairRecipe(arg));
+  else if(cmd==='resource' && sub==='resolve' && arg) json(await createContext7Client({key:process.env.CONTEXT7_API_KEY}).resolve(repairRecipe(arg)));
+  else if(cmd==='resource' && sub==='fetch' && arg && extra) json(await createContext7Client({key:process.env.CONTEXT7_API_KEY}).collect(repairRecipe(arg),extra));
   else if (cmd === 'doctor') {
     const ps=spawnSync('pwsh',['-NoProfile','-Command','$PSVersionTable.PSVersion.ToString()'],{encoding:'utf8',timeout:5000,windowsHide:true});
     json({version:pkg.version,node:process.version,nodeSupported:Number(process.versions.node.split('.')[0])>=24,

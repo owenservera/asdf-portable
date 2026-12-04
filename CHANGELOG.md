@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — Capability intake and external resources
+- First-use guide and runtime capability catalog, with installed onboarding acceptance.
+- Lab snapshot/Git source staging with exact file digests, evidence manifests and independent promotion.
+- First real lab import: advisory harness requirement classifier.
+- Context7 documentation recipes with bounded requests and explicit key; mock-qualified, no automatic patching.
+- Free local qualification and versioned package receipts without hosted release jobs.
+
+
 ## 0.1.0 — User-facing preview
 - Installable command, project setup, help, doctor and offline demo.
 - Connector SDK v1 and manifest validation with bounded pure-tool inputs/results.
