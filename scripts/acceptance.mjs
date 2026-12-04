@@ -60,6 +60,13 @@ try {
   const recipe=JSON.parse(cli(['resource','plan','codex']));
   assert.equal(recipe.maxRequests,3);assert.equal(recipe.libraryId,'/openai/codex');
   console.log('PASS installed onboarding, capability catalog, routing and offline resource plan');
-  console.log('ALL 9 CLEAN-INSTALL ACCEPTANCE GATES PASSED');
+  const cf=path.join(consumer,'asdf.config.json');
+  cli(['config','init',cf]);assert.equal(JSON.parse(cli(['config','validate',cf])).transport,'pipe');
+  assert.equal(JSON.parse(cli(['visibility','snapshot',cf])).totalBytes,0);
+  const report=path.join(consumer,'visibility.html');cli(['visibility','report',cf,report]);assert.match(fs.readFileSync(report,'utf8'),/ASDF · Visibility/);cli(['visibility','report',cf,report],1);
+  const c=JSON.parse(fs.readFileSync(cf,'utf8'));c.transport={mode:'tailscale',host:'runner.example.ts.net',user:'operator'};fs.writeFileSync(cf,JSON.stringify(c));
+  const remote=JSON.parse(cli(['mcp','config',cf])).mcpServers['asdf-portable'];assert.equal(remote.command,'ssh');assert.ok(remote.args.includes('StrictHostKeyChecking=yes'));
+  console.log('PASS installed configuration, passive report, and optional Tailscale wiring');
+  console.log('ALL 10 CLEAN-INSTALL ACCEPTANCE GATES PASSED');
 } finally {fs.rmSync(temp,{recursive:true,force:true});}
 

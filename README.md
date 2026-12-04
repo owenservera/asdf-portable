@@ -101,3 +101,9 @@ This repository is intended for external evaluation and feedback. Open an issue 
 
 
 
+
+### Visibility and configuration (v0.3)
+
+Observe existing agent journals without changing their runtime. Start with `asdf-portable config init asdf.config.json`, attach explicitly scoped JSONL sources, then run `asdf-portable visibility snapshot asdf.config.json` or export a local HTML report with `asdf-portable visibility report asdf.config.json visibility.html`. Freshness and coverage are explicit; observations are not live presence claims.
+
+The existing local MCP pipe is the default. Optional Tailscale SSH wiring is generated from the same versioned config, with no auto-login, install, listener or network call. See [Visibility, configuration and transport](VISIBILITY.md) for a complete setup and integration guide.

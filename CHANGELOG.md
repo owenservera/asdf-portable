@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Versioned configuration and safe local-pipe defaults; optional Tailscale SSH MCP client wiring.
+- Bounded passive JSONL snapshots with explicit freshness, coverage and metadata-only projections.
+- Offline HTML reporting, installed SDK exports, and clean-install acceptance gates.
+
 ## 0.2.0 — Capability intake and external resources
 - First-use guide and runtime capability catalog, with installed onboarding acceptance.
 - Lab snapshot/Git source staging with exact file digests, evidence manifests and independent promotion.
