@@ -1,0 +1,64 @@
+name: Portable acceptance and release
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish accepted version as a GitHub prerelease
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run test:install
+  linux-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run test:core
+      - run: npm run test:connector
+      - run: npm run test:install
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: [windows, linux-core]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Pack and publish versioned preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag"; then
+            echo "Version already tagged; bump package version."
+            exit 1
+          else
+            [[ "$?" == 2 ]]
+          fi
+          mkdir -p dist
+          npm pack --pack-destination dist
+          (cd dist && sha256sum asdf-portable-*.tgz > SHA256SUMS.txt)
+          gh release create "$tag" dist/*.tgz dist/SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title "ASDF Portable $version" --notes-file CHANGELOG.md
+

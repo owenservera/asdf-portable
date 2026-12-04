@@ -1,6 +1,6 @@
 {
   "name": "asdf-portable",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +9,37 @@
   "scripts": {
     "test:core": "node --test policy.test.mjs access-policy-v2.test.mjs journal.test.mjs && node rooms/test-bus-v2.mjs",
     "test:exec": "node --test exec/test-exec.mjs",
-    "test": "npm run test:core && npm run test:exec",
-    "demo": "node demo.mjs"
-  }
+    "test": "npm run test:core && npm run test:exec && npm run test:connector",
+    "demo": "node demo.mjs",
+    "test:connector": "node --test connectors/acceptance.test.mjs",
+    "test:install": "node scripts/acceptance.mjs"
+  },
+  "bin": {
+    "asdf-portable": "./cli.mjs"
+  },
+  "exports": {
+    "./connector": "./connectors/sdk.mjs",
+    "./registry": "./rooms/registry.mjs",
+    "./mcp": "./connectors/mcp.mjs",
+    "./exec": "./exec/index.mjs",
+    "./bus": "./rooms/bus.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "demo.mjs",
+    "policy.mjs",
+    "access-policy-v2.mjs",
+    "journal.mjs",
+    "rooms/*.mjs",
+    "exec/*.mjs",
+    "exec/*.ps1",
+    "connectors/*.mjs",
+    "README.md",
+    "PORTABILITY.md",
+    "CONNECTORS.md",
+    "RELEASING.md",
+    "CHANGELOG.md",
+    "EXTRACTION.md",
+    "ACCEPTANCE.md"
+  ]
 }

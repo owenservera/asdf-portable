@@ -2,9 +2,9 @@
 
 **One workbench. Many AI agents. Your machine, your projects, your control.**
 
-[![Status: early preview](https://img.shields.io/badge/status-early%20preview-orange)]()
+[![Status: user-facing preview](https://img.shields.io/badge/status-early%20preview-orange)]()
 [![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-339933)]()
-[![Tests: 48 checks](https://img.shields.io/badge/qualification-48%20checks-brightgreen)]()
+[![Tests: 53 checks](https://img.shields.io/badge/qualification-53%20checks-brightgreen)]()
 
 ASDF Portable is a standalone, local-first foundation for multi-agent AI operations. It brings together communication, coordination, parallel execution, durable evidence and scoped access, independent of any particular research project or AI vendor.
 
@@ -25,8 +25,14 @@ The goal is a single control plane from which people can operate a fleet of AI s
 | Persistent PowerShell execution lanes, bounded concurrency and receipts | Tested on Windows |
 | DAG execution recipes, dry runs and budget accounting | Tested on Windows |
 | Genuine OS sandboxing and authenticated remote operation | Planned |
+| Installable CLI and clean project setup | Implemented |
+| Connector SDK v1 and two MCP stdio protocol revisions | Tested |
 | Live AI provider launch/attach, streaming and steering | Planned |
 | Unified GPUI console, work intake, approvals and recovery | Planned |
+
+## Install the versioned preview
+
+Install the .tgz asset from [Releases](https://github.com/owenservera/asdf-portable/releases) with npm install -g ./asdf-portable-0.1.0.tgz. Then run asdf-portable --help, asdf-portable doctor, asdf-portable init my-project and asdf-portable demo. For MCP integration run asdf-portable mcp config. See [Connector SDK](CONNECTORS.md), [Release pipeline](RELEASING.md) and [Changelog](CHANGELOG.md).
 
 ## Quick start
 
@@ -77,10 +83,12 @@ Local evaluation only at this stage. Room identities are self-declared, and poli
 2. **Full control plane**: generic work intake, provider adapters, supervision, approvals, native console and safe remote pairing.
 3. **Distribution**: clean-machine installers, audited security, cross-platform verification and independent testers.
 
-See [EXTRACTION.md](EXTRACTION.md) for the component inventory and [GOAL.md](GOAL.md) for the development contract.
+See [ACCEPTANCE.md](ACCEPTANCE.md) for the clean-install gates. See [EXTRACTION.md](EXTRACTION.md) for the component inventory and [GOAL.md](GOAL.md) for the development contract.
 
 ## Feedback and contributions
 
 This repository is intended for external evaluation and feedback. Open an issue describing your use case, reproduction steps, operating system and expected result; never attach credentials or private logs. Licensing and contribution terms for wider redistribution are pending.
+
+
 
 
